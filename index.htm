@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FarmPro.gg - รับฟาร์มเกมทุกประเภท</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Sarabun', sans-serif; background: #0f0f1a; color: #e0e0e0; }
+
+  /* NAVBAR */
+  nav { background: #1a1a2e; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #2a2a4a; }
+  .logo { color: #f0c040; font-size: 20px; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .logo span { font-size: 22px; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { color: #aaa; text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .nav-links a:hover { color: #f0c040; }
+  .nav-contact { background: #f0c040; color: #1a1a2e; padding: 8px 20px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; transition: opacity 0.2s; }
+  .nav-contact:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 80px 32px 60px; text-align: center; }
+  .hero-badge { display: inline-block; background: rgba(240,192,64,0.15); color: #f0c040; border: 1px solid rgba(240,192,64,0.4); padding: 6px 18px; border-radius: 20px; font-size: 13px; margin-bottom: 20px; }
+  .hero h1 { font-size: 44px; font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 16px; }
+  .hero h1 span { color: #f0c040; }
+  .hero p { font-size: 16px; color: #aaa; max-width: 500px; margin: 0 auto 32px; line-height: 1.7; }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: #f0c040; color: #1a1a2e; padding: 13px 32px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 15px; transition: opacity 0.2s; }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-secondary { background: transparent; color: #f0c040; border: 1.5px solid #f0c040; padding: 13px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; transition: all 0.2s; }
+  .btn-secondary:hover { background: rgba(240,192,64,0.1); }
+  .hero-tags { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+  .htag { background: rgba(255,255,255,0.05); color: #bbb; padding: 5px 14px; border-radius: 20px; font-size: 13px; border: 0.5px solid #333; }
+
+  /* STATS */
+  .stats { background: #1a1a2e; padding: 40px 32px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; max-width: 900px; margin: 0 auto; }
+  .stat-card { text-align: center; padding: 20px; background: #0f0f1a; border-radius: 12px; border: 0.5px solid #2a2a4a; }
+  .stat-num { font-size: 28px; font-weight: 700; color: #f0c040; }
+  .stat-label { font-size: 13px; color: #888; margin-top: 4px; }
+
+  /* MAIN CONTENT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+  .section { padding: 60px 0; }
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .section-title { font-size: 22px; font-weight: 700; color: #fff; }
+  .section-sub { font-size: 14px; color: #777; margin-bottom: 28px; }
+  .fire-badge { background: rgba(239,68,68,0.15); color: #f87171; border: 0.5px solid #f87171; padding: 3px 10px; border-radius: 4px; font-size: 12px; }
+
+  /* CATEGORY TABS */
+  .cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+  .cat-tab { padding: 7px 18px; border-radius: 20px; font-size: 13px; cursor: pointer; border: 0.5px solid #333; background: #1a1a2e; color: #aaa; font-family: 'Sarabun', sans-serif; transition: all 0.2s; }
+  .cat-tab.active, .cat-tab:hover { background: #f0c040; color: #1a1a2e; border-color: #f0c040; font-weight: 600; }
+
+  /* SERVICE CARDS */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .card { background: #1a1a2e; border: 0.5px solid #2a2a4a; border-radius: 14px; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+  .card:hover { border-color: #f0c040; transform: translateY(-3px); }
+  .card-img { width: 100%; height: 120px; background: linear-gradient(135deg, #16213e, #0f3460); display: flex; align-items: center; justify-content: center; font-size: 48px; }
+  .card-body { padding: 14px 16px; }
+  .card-tags { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  .tag-hot { background: rgba(239,68,68,0.15); color: #f87171; border: 0.5px solid #f87171; padding: 2px 8px; border-radius: 4px; font-size: 11px; }
+  .tag-new { background: rgba(74,222,128,0.15); color: #4ade80; border: 0.5px solid #4ade80; padding: 2px 8px; border-radius: 4px; font-size: 11px; }
+  .tag-fast { background: rgba(96,165,250,0.15); color: #60a5fa; border: 0.5px solid #60a5fa; padding: 2px 8px; border-radius: 4px; font-size: 11px; }
+  .card-title { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+  .card-desc { font-size: 12px; color: #888; line-height: 1.5; margin-bottom: 12px; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .price { font-size: 16px; font-weight: 700; color: #f0c040; }
+  .price span { font-size: 12px; font-weight: 400; color: #777; }
+  .order-btn { background: transparent; color: #f0c040; border: 1px solid #f0c040; padding: 6px 16px; border-radius: 8px; font-size: 13px; cursor: pointer; font-family: 'Sarabun', sans-serif; font-weight: 600; transition: all 0.2s; text-decoration: none; }
+  .order-btn:hover { background: #f0c040; color: #1a1a2e; }
+
+  /* HOW TO ORDER */
+  .how-bg { background: #1a1a2e; }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .step { background: #0f0f1a; border-radius: 12px; padding: 24px 20px; text-align: center; border: 0.5px solid #2a2a4a; position: relative; }
+  .step-num { width: 36px; height: 36px; border-radius: 50%; background: #f0c040; color: #1a1a2e; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+  .step-icon { font-size: 28px; margin-bottom: 10px; }
+  .step-title { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+  .step-desc { font-size: 13px; color: #777; line-height: 1.5; }
+
+  /* TRUST */
+  .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .trust-item { background: #1a1a2e; border-radius: 12px; padding: 20px; border: 0.5px solid #2a2a4a; display: flex; align-items: flex-start; gap: 14px; }
+  .trust-icon { font-size: 28px; flex-shrink: 0; }
+  .trust-title { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .trust-desc { font-size: 13px; color: #777; line-height: 1.5; }
+
+  /* CONTACT */
+  .contact-bg { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+  .contact-box { text-align: center; max-width: 600px; margin: 0 auto; }
+  .contact-box h2 { font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+  .contact-box p { font-size: 15px; color: #aaa; margin-bottom: 32px; line-height: 1.7; }
+  .contact-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .contact-btn { display: flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 600; transition: opacity 0.2s; }
+  .contact-btn:hover { opacity: 0.85; }
+  .btn-line { background: #00b900; color: #fff; }
+  .btn-fb { background: #1877f2; color: #fff; }
+  .btn-discord { background: #5865f2; color: #fff; }
+
+  /* FOOTER */
+  footer { background: #0a0a14; padding: 24px 32px; text-align: center; border-top: 0.5px solid #1a1a2e; }
+  footer p { font-size: 13px; color: #555; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 30px; }
+    nav { padding: 12px 16px; }
+    .container { padding: 0 16px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="logo"><span>⚔️</span> FarmPro.gg</a>
+  <ul class="nav-links">
+    <li><a href="#services">บริการ</a></li>
+    <li><a href="#how">วิธีสั่ง</a></li>
+    <li><a href="#trust">ทำไมต้องเรา</a></li>
+    <li><a href="#contact">ติดต่อ</a></li>
+  </ul>
+  <a href="#contact" class="nav-contact">สั่งซื้อเลย</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">⚡ บริการเร็ว รับประกันผล 100%</div>
+  <h1>รับฟาร์มเกม<br><span>ทุกประเภท</span></h1>
+  <p>บริการฟาร์มเกมมืออาชีพ ปลอดภัย รวดเร็ว มีประสบการณ์กว่า 5 ปี ลูกค้ากว่า 2,800 คนไว้วางใจ</p>
+  <div class="hero-btns">
+    <a href="#services" class="btn-primary">ดูบริการทั้งหมด</a>
+    <a href="#contact" class="btn-secondary">ติดต่อสอบถาม</a>
+  </div>
+  <div class="hero-tags">
+    <span class="htag">🍎 Blox Fruit</span>
+    <span class="htag">⚔️ ROV</span>
+    <span class="htag">🌸 Genshin Impact</span>
+    <span class="htag">🔫 Free Fire</span>
+    <span class="htag">🎯 PUBG</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">5,200+</div>
+      <div class="stat-label">ออเดอร์สำเร็จ</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2,800+</div>
+      <div class="stat-label">ลูกค้าประจำ</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">4.9/5</div>
+      <div class="stat-label">คะแนนรีวิว</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">ออนไลน์ตลอด</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">5 ปี</div>
+      <div class="stat-label">ประสบการณ์</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="container">
+  <section class="section" id="services">
+    <div class="section-header">
+      <span class="section-title">บริการของเรา</span>
+      <span class="fire-badge">🔥 ยอดนิยม</span>
+    </div>
+    <p class="section-sub">เลือกเกมและแพ็กเกจที่ต้องการ ราคาเริ่มต้น 59 บาท</p>
+
+    <div class="cat-tabs">
+      <button class="cat-tab active">ทั้งหมด</button>
+      <button class="cat-tab">Blox Fruit</button>
+      <button class="cat-tab">ROV</button>
+      <button class="cat-tab">Genshin</button>
+      <button class="cat-tab">Free Fire</button>
+      <button class="cat-tab">PUBG</button>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-img">🍎</div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag-hot">🔥 ฮิต</span><span class="tag-fast">⚡ เร็ว</span></div>
+          <div class="card-title">Blox Fruit — เลเวลอัพ</div>
+          <div class="card-desc">ฟาร์มเลเวล 1–2450 รับประกันเสร็จใน 24–48 ชม. ไม่มีการแบน</div>
+          <div class="card-footer">
+            <div class="price">฿99 <span>/ เริ่มต้น</span></div>
+            <a href="#contact" class="order-btn">สั่งเลย</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">🍎</div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag-hot">🔥 ฮิต</span></div>
+          <div class="card-title">Blox Fruit — ฟาร์มผล</div>
+          <div class="card-desc">ฟาร์มผล Dragon, Leopard, Kitsune และผลหายากอื่นๆ</div>
+          <div class="card-footer">
+            <div class="price">฿149 <span>/ เริ่มต้น</span></div>
+            <a href="#contact" class="order-btn">สั่งเลย</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">⚔️</div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag-new">✨ ใหม่</span></div>
+          <div class="card-title">Blox Fruit — Raid Boss</div>
+          <div class="card-desc">ฟาร์ม Raid ครบทุก Boss รับ Fragment จำนวนมาก</div>
+          <div class="card-footer">
+            <div class="price">฿59 <span>/ เริ่มต้น</span></div>
+            <a href="#contact" class="order-btn">สั่งเลย</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">🎮</div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag-fast">⚡ เร็ว</span></div>
+          <div class="card-title">ROV — Rank Boost</div>
+          <div class="card-desc">บูสแรงค์ตามต้องการ ทีมงานมือโปรทุกคน รับประกันผล</div>
+          <div class="card-footer">
+            <div class="price">฿199 <span>/ เริ่มต้น</span></div>
+            <a href="#contact" class="order-btn">สั่งเลย</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">🌸</div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag-new">✨ ใหม่</span></div>
+          <div class="card-title">Genshin — Resin Farm</div>
+          <div class="card-desc">ฟาร์ม Resin รายวัน, Domain, Boss ครบทุกอย่าง</div>
+          <div class="card-footer">
+            <div class="price">฿79 <span>/ เริ่มต้น</span></div>
+            <a href="#contact" class="order-btn">สั่งเลย</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">🔫</div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag-hot">🔥 ฮิต</span></div>
+          <div class="card-title">Free Fire — Rank Push</div>
+          <div class="card-desc">พาขึ้น Heroic / Grandmaster รับประกันผลทุกออเดอร์</div>
+          <div class="card-footer">
+            <div class="price">฿249 <span>/ เริ่มต้น</span></div>
+            <a href="#contact" class="order-btn">สั่งเลย</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- HOW TO ORDER -->
+<div class="how-bg">
+  <div class="container">
+    <section class="section" id="how">
+      <div class="section-title">วิธีสั่งซื้อ</div>
+      <p class="section-sub">ง่ายแค่ 4 ขั้นตอน ใช้เวลาไม่ถึง 5 นาที</p>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-icon">🎮</div>
+          <div class="step-title">เลือกบริการ</div>
+          <div class="step-desc">เลือกเกมและแพ็กเกจที่ต้องการจากรายการ</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-icon">💬</div>
+          <div class="step-title">แจ้งรายละเอียด</div>
+          <div class="step-desc">ส่ง ID หรือข้อมูลตัวละครมาให้ทางแอดมิน</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-icon">💳</div>
+          <div class="step-title">ชำระเงิน</div>
+          <div class="step-desc">โอนผ่านพร้อมเพย์หรือธนาคารตามที่แจ้ง</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-icon">✅</div>
+          <div class="step-title">รับงาน</div>
+          <div class="step-desc">ทีมงานเริ่มฟาร์มทันที แจ้งผลเมื่อเสร็จ</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- TRUST -->
+<div class="container">
+  <section class="section" id="trust">
+    <div class="section-title">ทำไมต้องเลือกเรา?</div>
+    <p class="section-sub">มั่นใจได้ทุกออเดอร์</p>
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-icon">🛡️</div>
+        <div>
+          <div class="trust-title">ปลอดภัย 100%</div>
+          <div class="trust-desc">ทีมงานมืออาชีพ ไม่มีการแบน บัญชีปลอดภัยแน่นอน</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">⚡</div>
+        <div>
+          <div class="trust-title">บริการเร็ว</div>
+          <div class="trust-desc">เริ่มทำงานทันทีหลังชำระ ส่วนใหญ่เสร็จภายใน 24 ชม.</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">💰</div>
+        <div>
+          <div class="trust-title">ราคาถูก คุ้มค่า</div>
+          <div class="trust-desc">ราคาเป็นธรรม มีส่วนลดสำหรับลูกค้าประจำและสั่งหลายอย่าง</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">🔄</div>
+        <div>
+          <div class="trust-title">รับประกันผล</div>
+          <div class="trust-desc">ถ้าไม่เสร็จตามที่ตกลง คืนเงินหรือทำให้จนเสร็จ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-bg">
+  <div class="container">
+    <section class="section" id="contact">
+      <div class="contact-box">
+        <h2>ติดต่อสั่งซื้อ</h2>
+        <p>พร้อมให้บริการทุกวัน 9:00 – 24:00 น.<br>ตอบไวภายใน 5 นาที ไม่ต้องรอนาน</p>
+        <div class="contact-links">
+          <a href="https://line.me/ti/p/~@farmprogg" class="contact-btn btn-line" target="_blank">
+            💬 Line: @farmprogg
+          </a>
+          <a href="https://facebook.com/farmprogg" class="contact-btn btn-fb" target="_blank">
+            📘 Facebook
+          </a>
+          <a href="https://discord.gg/farmprogg" class="contact-btn btn-discord" target="_blank">
+            🎮 Discord
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 FarmPro.gg — รับฟาร์มเกมทุกประเภท | บริการเร็ว ปลอดภัย ราคาถูก</p>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.cat-tab');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
